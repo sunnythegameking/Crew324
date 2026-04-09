@@ -1,0 +1,199 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew324</title>
+<!--
+Main Style Code
+-->
+<style>
+    /* Main Styles */
+    .adventure-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1000px; margin: 10px auto; }
+    .adventure-item { position: relative; width: 200px; height: 150px; cursor: pointer; transition: transform 0.2s; }
+    .adventure-item:hover { transform: scale(1.05); }
+    .adventure-item img { width: 100%; height: 100%; display: block; object-fit: cover; border: 3px solid tomato; }
+    .adventure-item .caption { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,0.55); padding: 4px 6px; border-radius: 4px; font-weight: 700; text-align: center; }
+
+    .header-container { text-align: center; background: linear-gradient(to bottom, rgba(0,128,0,0.85), rgba(0,128,0,0.25)); padding: 20px 0; }
+    .header-container h1 { margin: 0; font-weight: normal; font-size: 2rem; line-height: 1.2; }
+
+    /* Modal Styles */
+    .modal {
+        display: none; position: fixed; z-index: 1000; left: 0; top: 0; 
+        width: 100%; height: 100%; background: rgba(0,0,0,0.9); 
+        justify-content: center; align-items: center;
+    }
+    .modal-content {
+        background: white; width: 90%; max-width: 850px; height: 85vh; 
+        padding: 30px; border-radius: 12px; overflow-y: auto; position: relative; text-align: center;
+    }
+    
+    /* Persistent Year Buttons */
+    .year-filter-bar { 
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; 
+        margin: 20px 0; padding-bottom: 20px; border-bottom: 2px solid #eee;
+    }
+    .year-btn { 
+        padding: 10px 20px; font-weight: bold; background: #072c16; 
+        color: white; border: none; border-radius: 5px; cursor: pointer; transition: 0.2s;
+    }
+    .year-btn:hover { background: tomato; }
+    .year-btn.active { background: tomato; box-shadow: 0 0 10px rgba(255, 99, 71, 0.5); }
+
+    /* Photo Grid */
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; margin-top: 10px; }
+    .photo-grid img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+
+    .close-header { display: flex; justify-content: flex-end; }
+    .close-x { background: #777; color: white; border: none; padding: 5px 15px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+</style>
+<!--
+Header
+-->
+<div class="header-container">
+    <h1>Welcome to <strong>Venturing Crew 324</strong></h1>
+    <img src="/uploads/venture_logo.png" alt="Crew 324 Logo" style="max-width:120px; margin-top:10px;" />
+</div>
+<!--
+All the adventures we do
+-->
+<div style="text-align: center; background-color: rgba(7,44,22,0.55); padding: 20px 0; margin-top: 20px;">
+    <h1 style="color: white; margin-bottom: 20px;">See some of our Adventures!</h1>
+    <p style="color: yellow;">CURRENTLY UNDER DEVELPMENT NOT FULLY DONE YET</p>
+    <div class="adventure-row">
+        <div class="adventure-item" onclick="openGallery('Philmont')"><img src="/uploads/Philmont.jpeg" alt="Philmont" /><span class="caption">Philmont</span></div>
+        <div class="adventure-item" onclick="openGallery('Sea Base')"><img src="/uploads/Sea Base.jpeg" alt="Sea Base" /><span class="caption">Sea Base</span></div>
+        <div class="adventure-item" onclick="openGallery('Summit')"><img src="/uploads/Summit.jpeg" alt="Summit" /><span class="caption">Summit</span></div>
+        <div class="adventure-item" onclick="openGallery('Northern Tier')"><img src="/uploads/Northen Tier.jpeg" alt="Northern Tier" /><span class="caption">Northern Tier</span></div>
+        <div class="adventure-item" onclick="openGallery('WSJ')"><img src="https://wsj2023.us/wp-content/uploads/2021/12/image-7.png" alt="World Jambo" /><span class="caption">WSJ/National Jambo</span></div>
+        <div class="adventure-item" onclick="openGallery('Campouts')"><img src="/uploads/Crew Campouts.JPG" alt="Campouts" /><span class="caption">Crew Campouts</span></div>
+        <div class="adventure-item" onclick="openGallery('Events')"><img src="/uploads/Crew Events.JPG" alt="Events" /><span class="caption">Crew Events</span></div>
+    </div>
+</div>
+<!--
+Pop up code for the adventure's
+-->
+<div id="galleryModal" class="modal">
+    <div class="modal-content">
+        <div class="close-header">
+            <button class="close-x" onclick="closeModal()">✕ Close</button>
+        </div>
+        <h2 id="modalTitle" style="color: #072c16; margin: 0;">Adventure Gallery</h2>
+        
+        <div id="yearBar" class="year-filter-bar"></div>
+        
+        <div id="photoContainer" class="photo-grid"></div>
+    </div>
+</div>
+<!--
+Footer with contact info
+-->
+<div style="background-color: rgba(0,0,0,0.55); text-align: center; color: white; padding: 40px 20px; font-family: sans-serif; margin-top: 20px;">
+    <h1>
+	    <p style=" color: white; font-size: 24px; font-weight: bold;">CONTACT US</p></h1>        
+            <p style="margin: 0; line-height: 1.6; font-weight: bold;">Crew 0324 VFW Post 7108<br />
+            <a href="https://maps.app.goo.gl/9MPDjrW7qwCEXpnC8" target="_blank" rel="noopener noreferrer">8795 FM 1560</a><br />
+            Helotes TX 78254<br />
+            Contact: Stephanie English<br />
+            Instagram: <a href="https://www.instagram.com/venturingcrew324/" target="_blank" rel="noopener noreferrer">venturing crew 324</a><br />
+            Email: crew324advisor@gmail.com<br />
+            Online Registration available for this unit.<br />
+            <span style="font-weight: normal; font-style: italic;">Crew 324 meets twice a month at the VFW Post 7108 hall on Wednesday evenings from 7-8:30.</span>        
+        </p>
+</div>
+<!--
+Script for the adventure gallery pop up and year filtering
+-->
+<script>
+    /*
+    YOU ONLY NEED TO EDIT THIS PART TO ADD NEW PHOTOS, EVERYTHING ELSE SHOULD WORK AUTOMATICALLY
+
+    How to add new photos:
+    1. Upload the photos to the server
+    2. Add the photo here follow the same pathing as the other photos (ex: "/uploads/Philmont_2026_1.jpg")
+    3. depends on which year its from, add it to the correct year array (ex: "2026": ["/uploads/Philmont_2026_1.jpg"])
+    4. if its a new year, add a new button for that year in the openGallery function (ex: if its from 2027, add a button for 2027 in the function)
+    ex:
+    "ADVENTURE": {
+        "YEAR": ["PHOTOS","PHOTOS"],<-- add a comma after each row except for the last one
+        "YEAR": ["PHOTOS","PHOTOS"]
+    },<-- add a comma after each adventure except for the last one
+    */
+    const adventureData = {
+        "Philmont": {
+           "2026": ["/uploads/Philmont_2026_1.jpg", ],
+            "2025": ["/uploads/Philmont.jpeg"],
+            "2024": ["/uploads/Philmont_old.jpg"]
+        },
+
+        "Sea Base": {
+            "2025": ["/uploads/Sea Base.jpeg"],
+            "2023": ["/uploads/SeaBase_23.jpg"]
+        },
+
+        "Summit": { "2024": ["/uploads/Summit.jpeg"] },
+
+        "Northern Tier": { "2026": ["/uploads/Northen Tier.jpeg"] },
+
+        "WSJ": { "2023": ["/uploads/WSJ.png"] },
+
+        "Campouts": { "2026": ["/uploads/Crew Campouts.JPG"] },
+
+        "Events": { 
+            "Rock Climbing 2026": ["/uploads/Rock_Climing_2026.jpg", "/uploads/Rock_Climing_2026(2).jpg", "/uploads/Rock_Climing_2026(3).jpg", "/uploads/Rock_Climing_2026(4).jpg", "/uploads/Rock_Climing_2026(5).jpg", "/uploads/Rock_Climing_2026(6).jpg", "/uploads/Rock_Climing_2026(7).jpg", "/uploads/Rock_Climing_2026(8).jpg", "/uploads/Rock_Climing_2026(9).jpg", "/uploads/Rock_Climing_2026(10).jpg" ],
+            "Halloween 2026": ["/uploads/Halloween_2026.JPG" , "/uploads/Halloween_2026(2).JPG", "/uploads/Halloween_2026(3).JPG", "/uploads/Halloween_2026(4).JPG", "/uploads/Halloween_2026(5).JPG", "/uploads/Halloween_2026(6).JPG", "/uploads/Halloween_2026(7).JPG", "/uploads/Halloween_2026(8).JPG", "/uploads/Halloween_2026(9).JPG", "/uploads/Halloween_2026(10).JPG" ],
+            "Chrismas 2026": ["/uploads/Christmas_2026.jpg" , "/uploads/Christmas_2026(2).jpg", "/uploads/Christmas_2026(3).jpg", "/uploads/Christmas_2026(4).jpg", "/uploads/Christmas_2026(5).jpg", "/uploads.Chrismas_2026(6).jpg",]
+          }
+    };
+
+    let activeAdventure = "";
+
+    function openGallery(adventure) {
+        activeAdventure = adventure;
+        const modal = document.getElementById('galleryModal');
+        const yearBar = document.getElementById('yearBar');
+        const modalTitle = document.getElementById('modalTitle');
+        
+        modalTitle.innerText = adventure + " Archive";
+        yearBar.innerHTML = ""; // Clear old buttons
+
+        const years = Object.keys(adventureData[adventure]);
+
+        // Create the persistent buttons
+        years.forEach((year, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'year-btn';
+            btn.innerText = year;
+            btn.onclick = function() {
+                // Remove 'active' class from all buttons and add to this one
+                document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                displayPhotos(year);
+            };
+            yearBar.appendChild(btn);
+
+            // Automatically click the first (most recent) year available
+            if(index === 0) btn.click();
+        });
+
+        modal.style.display = 'flex';
+    }
+
+    function displayPhotos(year) {
+        const container = document.getElementById('photoContainer');
+        container.innerHTML = ""; // Clear current photos
+
+        adventureData[activeAdventure][year].forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.onerror = function() { this.src = 'https://via.placeholder.com/150?text=Photo'; };
+            container.appendChild(img);
+        });
+    }
+
+    function closeModal() {
+        document.getElementById('galleryModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('galleryModal')) { closeModal(); }
+    }
+</script>
